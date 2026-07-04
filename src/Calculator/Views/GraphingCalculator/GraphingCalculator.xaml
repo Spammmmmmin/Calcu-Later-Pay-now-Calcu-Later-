@@ -827,7 +827,7 @@
                                   Visibility="{x:Bind IsKeyGraphFeaturesVisible, Converter={StaticResource BooleanToVisibilityNegationConverter}, Mode=OneWay}"/>
 
         </Grid>
-        <Border Panel.ZIndex="99"
+        <Border Canvas.ZIndex="99"
                 Margin="19,6,0,0"
                 Padding="7,7,18,7"
                 HorizontalAlignment="Left"

@@ -198,7 +198,7 @@
             </StackPanel>
         </ScrollViewer>
         <Border Grid.Row="1"
-                Panel.ZIndex="99"
+                Canvas.ZIndex="99"
                 Margin="0,7,18,0"
                 Padding="13,5"
                 HorizontalAlignment="Right"

@@ -778,7 +778,7 @@
                                        Visibility="{x:Bind Model.CurrentCategory.NegateVisibility, Mode=OneWay}"/>
         </Grid>
         <!-- End ConverterNumPad -->
-        <Border Panel.ZIndex="99"
+        <Border Canvas.ZIndex="99"
                 Margin="0,11,17,0"
                 Padding="15,4"
                 HorizontalAlignment="Right"

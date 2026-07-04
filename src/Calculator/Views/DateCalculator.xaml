@@ -1229,7 +1229,7 @@
                        IsTextSelectionEnabled="True"
                        Text="{Binding StrDateResult}"/>
         </Grid>
-        <Border Panel.ZIndex="99"
+        <Border Canvas.ZIndex="99"
                 Margin="13,9,0,0"
                 Padding="9,7"
                 HorizontalAlignment="Left"
