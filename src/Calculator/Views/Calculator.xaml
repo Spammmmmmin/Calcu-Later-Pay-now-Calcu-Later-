@@ -1402,5 +1402,27 @@
                 </PivotItem>
             </Pivot>
         </Border>
+        <Border Panel.ZIndex="99"
+                Margin="0,8,12,0"
+                Padding="12,5"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Background="{ThemeResource SlopBadgeBackgroundBrush}"
+                BorderBrush="{ThemeResource SlopBadgeBorderBrush}"
+                BorderThickness="2"
+                CornerRadius="99"
+                IsHitTestVisible="False"
+                AutomationProperties.AccessibilityView="Raw">
+            <Border.Transitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromVerticalOffset="-70"/>
+                </TransitionCollection>
+            </Border.Transitions>
+            <TextBlock Foreground="{ThemeResource SlopBadgeForegroundBrush}"
+                       FontFamily="Comic Sans MS"
+                       FontSize="10"
+                       FontWeight="Bold"
+                       Text="🧠 SMART ENGINE ONLINE ✨"/>
+        </Border>
     </Grid>
 </UserControl>

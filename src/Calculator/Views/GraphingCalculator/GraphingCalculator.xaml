@@ -827,5 +827,27 @@
                                   Visibility="{x:Bind IsKeyGraphFeaturesVisible, Converter={StaticResource BooleanToVisibilityNegationConverter}, Mode=OneWay}"/>
 
         </Grid>
+        <Border Panel.ZIndex="99"
+                Margin="19,6,0,0"
+                Padding="7,7,18,7"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Background="{ThemeResource SlopBadgeBackgroundBrush}"
+                BorderBrush="{ThemeResource SlopBadgeBorderBrush}"
+                BorderThickness="4,2,1,2"
+                CornerRadius="3,40,12,40"
+                IsHitTestVisible="False"
+                AutomationProperties.AccessibilityView="Raw">
+            <Border.Transitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromHorizontalOffset="120"/>
+                </TransitionCollection>
+            </Border.Transitions>
+            <TextBlock Foreground="{ThemeResource SlopBadgeForegroundBrush}"
+                       FontFamily="Comic Sans MS"
+                       FontSize="12"
+                       FontWeight="Black"
+                       Text="📈 NEURAL GRAPH VISION 👁 BETA"/>
+        </Border>
     </Grid>
 </UserControl>

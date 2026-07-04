@@ -67,16 +67,27 @@
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowHeight="{StaticResource AppMinWindowHeight}" MinWindowWidth="640"/>
                     </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="SlopHero.Visibility" Value="Visible"/>
+                        <Setter Target="SlopStats.Visibility" Value="Visible"/>
+                    </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="DockVisible">
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowHeight="{StaticResource AppMinWindowHeight}" MinWindowWidth="560"/>
                     </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="SlopHero.Visibility" Value="Visible"/>
+                        <Setter Target="SlopStats.Visibility" Value="Visible"/>
+                    </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="MinSizeLayout">
                     <VisualState.StateTriggers>
                         <AdaptiveTrigger MinWindowHeight="{StaticResource AppMinWindowHeight}" MinWindowWidth="{StaticResource AppMinWindowWidth}"/>
                     </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="SlopHero.Visibility" Value="Visible"/>
+                    </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="DefaultLayout">
                     <VisualState.StateTriggers>
@@ -131,21 +142,104 @@
                              TabIndex="1"
                              UseSystemFocusVisuals="True"
                              Visibility="{x:Bind Popup.IsOpen, Mode=OneWay, Converter={StaticResource BooleanToVisibilityNegationConverter}}">
-            <Grid>
-                <Grid>
-                    <Border x:Name="CalcHolder">
-                        <!-- PLACEHOLDER!!!! This is where the calculator goes when it is delay loaded -->
-                    </Border>
-                    <Border x:Name="DateCalcHolder">
-                        <!-- PLACEHOLDER!!!! This is where the date calculator goes when it is delay loaded -->
-                    </Border>
-                    <Border x:Name="GraphingCalcHolder">
-                        <!-- PLACEHOLDER!!!! This is where the graphing calculator goes when it is delay loaded -->
-                    </Border>
-                    <Border x:Name="ConverterHolder">
-                        <!-- PLACEHOLDER!!!! This is where the converter goes when it is delay loaded -->
-                    </Border>
+            <Grid Background="{ThemeResource SlopPageBackgroundBrush}">
+                <Grid AutomationProperties.AccessibilityView="Raw" IsHitTestVisible="False">
+                    <Ellipse Width="480" Height="480" Margin="-230,-260,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Fill="{ThemeResource SlopCardBorderBrush}" Opacity="0.42"/>
+                    <Ellipse Width="620" Height="620" Margin="0,0,-330,-360" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="{ThemeResource SlopBadgeBorderBrush}" Opacity="0.48"/>
+                    <Ellipse Width="260" Height="260" Margin="0,90,70,0" HorizontalAlignment="Right" VerticalAlignment="Top" Fill="{ThemeResource SlopBadgeBackgroundBrush}" Opacity="0.36"/>
                 </Grid>
+
+                <Border Margin="5"
+                        Background="{ThemeResource SlopCardBackgroundBrush}"
+                        BorderBrush="{ThemeResource SlopCardBorderBrush}"
+                        BorderThickness="2"
+                        CornerRadius="34">
+                    <Border Margin="6"
+                            Padding="4"
+                            Background="{ThemeResource SlopCardBackgroundBrush}"
+                            BorderBrush="{ThemeResource SlopBadgeBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="23">
+                        <Grid>
+                            <Border x:Name="CalcHolder">
+                                <!-- PLACEHOLDER!!!! This is where the calculator goes when it is delay loaded -->
+                            </Border>
+                            <Border x:Name="DateCalcHolder">
+                                <!-- PLACEHOLDER!!!! This is where the date calculator goes when it is delay loaded -->
+                            </Border>
+                            <Border x:Name="GraphingCalcHolder">
+                                <!-- PLACEHOLDER!!!! This is where the graphing calculator goes when it is delay loaded -->
+                            </Border>
+                            <Border x:Name="ConverterHolder">
+                                <!-- PLACEHOLDER!!!! This is where the converter goes when it is delay loaded -->
+                            </Border>
+
+                            <StackPanel Margin="8,52,0,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        AutomationProperties.AccessibilityView="Raw"
+                                        IsHitTestVisible="False">
+                                <TextBlock FontFamily="Comic Sans MS" FontSize="11" FontWeight="Bold" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="🧠 SMART ENGINE ONLINE" Visibility="{Binding Child.Visibility, ElementName=CalcHolder, FallbackValue=Collapsed, TargetNullValue=Collapsed}"/>
+                                <TextBlock FontFamily="Consolas" FontSize="11" FontWeight="Bold" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="⏰ AI TIME TRAVEL™" Visibility="{Binding Child.Visibility, ElementName=DateCalcHolder, FallbackValue=Collapsed, TargetNullValue=Collapsed}"/>
+                                <TextBlock FontFamily="Comic Sans MS" FontSize="11" FontWeight="Bold" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="📈 NEURAL GRAPH VISION" Visibility="{Binding Child.Visibility, ElementName=GraphingCalcHolder, FallbackValue=Collapsed, TargetNullValue=Collapsed}"/>
+                                <TextBlock FontFamily="Consolas" FontSize="11" FontWeight="Bold" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="⚡ QUANTUM CONVERSION CLOUD" Visibility="{Binding Child.Visibility, ElementName=ConverterHolder, FallbackValue=Collapsed, TargetNullValue=Collapsed}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Border>
+
+                <Border x:Name="SlopHero"
+                        Margin="0,7,10,0"
+                        Padding="14,5"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Visibility="Collapsed"
+                        AutomationProperties.AccessibilityView="Raw"
+                        Background="{ThemeResource SlopBadgeBackgroundBrush}"
+                        BorderBrush="{ThemeResource SlopBadgeBorderBrush}"
+                        BorderThickness="2"
+                        CornerRadius="18"
+                        IsHitTestVisible="False">
+                    <Border.ChildTransitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition FromHorizontalOffset="120"/>
+                            <RepositionThemeTransition/>
+                        </TransitionCollection>
+                    </Border.ChildTransitions>
+                    <StackPanel>
+                        <TextBlock HorizontalAlignment="Center" FontFamily="Comic Sans MS" FontSize="14" FontWeight="ExtraBold" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="✨ AI POWERED CALCULATOR 2.0 ✨"/>
+                        <TextBlock HorizontalAlignment="Center" FontFamily="Consolas" FontSize="10" FontWeight="Bold" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="10X YOUR MATH PRODUCTIVITY"/>
+                        <TextBlock HorizontalAlignment="Center" FontFamily="Segoe UI" FontSize="9" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="PRO  ·  BETA  ·  SMART  ·  SECURE"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel x:Name="SlopStats"
+                            Margin="0,0,12,10"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Orientation="Horizontal"
+                            Visibility="Collapsed"
+                            AutomationProperties.AccessibilityView="Raw"
+                            IsHitTestVisible="False">
+                    <StackPanel.ChildrenTransitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition FromVerticalOffset="80" IsStaggeringEnabled="True"/>
+                            <RepositionThemeTransition/>
+                        </TransitionCollection>
+                    </StackPanel.ChildrenTransitions>
+                    <Border Margin="3" Padding="9,5" Background="{ThemeResource SlopBadgeBackgroundBrush}" BorderBrush="{ThemeResource SlopCardBorderBrush}" BorderThickness="1" CornerRadius="14,4,17,6">
+                        <StackPanel>
+                            <TextBlock HorizontalAlignment="Center" FontFamily="Consolas" FontWeight="Bold" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="99.9%"/>
+                            <TextBlock FontFamily="Comic Sans MS" FontSize="8" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="ACCURACY"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="3" Padding="9,5" Background="{ThemeResource SlopBadgeBackgroundBrush}" BorderBrush="{ThemeResource SlopBadgeBorderBrush}" BorderThickness="1" CornerRadius="4,17,6,14">
+                        <StackPanel>
+                            <TextBlock HorizontalAlignment="Center" FontFamily="Comic Sans MS" FontWeight="Bold" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="1M+"/>
+                            <TextBlock FontFamily="Consolas" FontSize="8" Foreground="{ThemeResource SlopBadgeForegroundBrush}" Text="CALCULATIONS"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
 
                 <Grid Height="{StaticResource HamburgerHeight}"
                       HorizontalAlignment="Left"

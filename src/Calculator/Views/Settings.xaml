@@ -197,5 +197,28 @@
 
             </StackPanel>
         </ScrollViewer>
+        <Border Grid.Row="1"
+                Panel.ZIndex="99"
+                Margin="0,7,18,0"
+                Padding="13,5"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Background="{ThemeResource SlopBadgeBackgroundBrush}"
+                BorderBrush="{ThemeResource SlopBadgeBorderBrush}"
+                BorderThickness="2"
+                CornerRadius="22,22,2,22"
+                IsHitTestVisible="False"
+                AutomationProperties.AccessibilityView="Raw">
+            <Border.Transitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromVerticalOffset="-60"/>
+                </TransitionCollection>
+            </Border.Transitions>
+            <TextBlock Foreground="{ThemeResource SlopBadgeForegroundBrush}"
+                       FontFamily="Consolas"
+                       FontSize="9"
+                       FontWeight="Bold"
+                       Text="✨ PERSONALIZE YOUR AI JOURNEY 🚀"/>
+        </Border>
     </Grid>
 </UserControl>

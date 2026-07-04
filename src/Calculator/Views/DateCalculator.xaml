@@ -1229,5 +1229,27 @@
                        IsTextSelectionEnabled="True"
                        Text="{Binding StrDateResult}"/>
         </Grid>
+        <Border Panel.ZIndex="99"
+                Margin="13,9,0,0"
+                Padding="9,7"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Background="{ThemeResource SlopBadgeBackgroundBrush}"
+                BorderBrush="{ThemeResource SlopBadgeBorderBrush}"
+                BorderThickness="3,1,1,3"
+                CornerRadius="7,28,28,19"
+                IsHitTestVisible="False"
+                AutomationProperties.AccessibilityView="Raw">
+            <Border.Transitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromHorizontalOffset="-90"/>
+                </TransitionCollection>
+            </Border.Transitions>
+            <TextBlock Foreground="{ThemeResource SlopBadgeForegroundBrush}"
+                       FontFamily="Consolas"
+                       FontSize="11"
+                       FontWeight="Bold"
+                       Text="⏰ AI TIME TRAVEL™ // READY"/>
+        </Border>
     </Grid>
 </UserControl>

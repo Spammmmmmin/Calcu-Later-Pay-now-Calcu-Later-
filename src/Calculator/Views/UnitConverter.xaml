@@ -778,5 +778,28 @@
                                        Visibility="{x:Bind Model.CurrentCategory.NegateVisibility, Mode=OneWay}"/>
         </Grid>
         <!-- End ConverterNumPad -->
+        <Border Panel.ZIndex="99"
+                Margin="0,11,17,0"
+                Padding="15,4"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Background="{ThemeResource SlopBadgeBackgroundBrush}"
+                BorderBrush="{ThemeResource SlopBadgeBorderBrush}"
+                BorderThickness="1,4,2,1"
+                CornerRadius="30,4,30,4"
+                IsHitTestVisible="False"
+                AutomationProperties.AccessibilityView="Raw">
+            <Border.Transitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromVerticalOffset="85"/>
+                </TransitionCollection>
+            </Border.Transitions>
+            <TextBlock Foreground="{ThemeResource SlopBadgeForegroundBrush}"
+                       FontFamily="Segoe UI"
+                       FontSize="10"
+                       FontStyle="Italic"
+                       FontWeight="ExtraBold"
+                       Text="⚡ QUANTUM CONVERSION CLOUD ☁ PRO"/>
+        </Border>
     </Grid>
 </UserControl>

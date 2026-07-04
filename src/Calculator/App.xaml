@@ -28,11 +28,19 @@
                     <!-- overwrite the NavigationView pane background -->
                     <ResourceDictionary.ThemeDictionaries>
                         <ResourceDictionary x:Key="Default">
-                            <StaticResource x:Key="DarkAcrylicInAppFillColorDefaultBrush" ResourceKey="AcrylicInAppFillColorDefaultBrush"/>
+                            <AcrylicBrush x:Key="DarkAcrylicInAppFillColorDefaultBrush"
+                                          BackgroundSource="Backdrop"
+                                          FallbackColor="#FF241044"
+                                          TintColor="#FF6D12B8"
+                                          TintOpacity="0.72"/>
                             <StaticResource x:Key="NavigationViewDefaultPaneBackground" ResourceKey="DarkAcrylicInAppFillColorDefaultBrush"/>
                         </ResourceDictionary>
                         <ResourceDictionary x:Key="Light">
-                            <StaticResource x:Key="LightAcrylicInAppFillColorDefaultBrush" ResourceKey="AcrylicInAppFillColorDefaultBrush"/>
+                            <AcrylicBrush x:Key="LightAcrylicInAppFillColorDefaultBrush"
+                                          BackgroundSource="Backdrop"
+                                          FallbackColor="#FFFFE6FF"
+                                          TintColor="#FFEE5DFF"
+                                          TintOpacity="0.36"/>
                             <StaticResource x:Key="NavigationViewDefaultPaneBackground" ResourceKey="LightAcrylicInAppFillColorDefaultBrush"/>
                         </ResourceDictionary>
                         <ResourceDictionary x:Key="HighContrast">
@@ -44,20 +52,37 @@
             </ResourceDictionary.MergedDictionaries>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Default">
-                    <Thickness x:Key="ControlBorderThemeThickness">0</Thickness>
+                    <Thickness x:Key="ControlBorderThemeThickness">2</Thickness>
+                    <CornerRadius x:Key="ControlCornerRadius">18</CornerRadius>
                     <Thickness x:Key="HighContrastThicknessTop">0,0,0,0</Thickness>
                     <x:Double x:Key="HighContrastStrokeThickness">0</x:Double>
-                    <Color x:Key="AltHighColor">#FF000000</Color>
-                    <Color x:Key="ChromeMediumLowColor">#FF2B2B2B</Color>
-                    <Color x:Key="OperatorPanelScrollButtonBackgroundColor">#FF858585</Color>
+                    <Color x:Key="AltHighColor">#FF16042D</Color>
+                    <Color x:Key="ChromeMediumLowColor">#FF49106F</Color>
+                    <Color x:Key="OperatorPanelScrollButtonBackgroundColor">#FF00F5FF</Color>
                     <SolidColorBrush x:Key="SystemControlBackgroundAltHighBrush" Color="{StaticResource AltHighColor}"/>
                     <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="{StaticResource ChromeMediumLowColor}"/>
                     <SolidColorBrush x:Key="SystemControlBackgroundTransparentBrush" Color="Transparent"/>
                     <SolidColorBrush x:Key="SystemControlHighlightTransparentBrush" Color="Transparent"/>
-                    <SolidColorBrush x:Key="AppBackgroundAltMediumLowBrush" Color="{ThemeResource SystemAltMediumLowColor}"/>
+                    <LinearGradientBrush x:Key="SlopPageBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FF16042D"/>
+                        <GradientStop Offset="0.46" Color="#FF55138C"/>
+                        <GradientStop Offset="0.74" Color="#FF032D52"/>
+                        <GradientStop Offset="1" Color="#FF8B075F"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="SlopCardBackgroundBrush" Color="#B52A104B"/>
+                    <SolidColorBrush x:Key="SlopCardBorderBrush" Color="#FF00F5FF"/>
+                    <SolidColorBrush x:Key="SlopBadgeBackgroundBrush" Color="#D9A300FF"/>
+                    <SolidColorBrush x:Key="SlopBadgeBorderBrush" Color="#FF00F5FF"/>
+                    <SolidColorBrush x:Key="SlopBadgeForegroundBrush" Color="#FFFFFF33"/>
+                    <LinearGradientBrush x:Key="SlopResultBrush" StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FF00F5FF"/>
+                        <GradientStop Offset="0.48" Color="#FFFF4FD8"/>
+                        <GradientStop Offset="1" Color="#FFFFFF33"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="AppBackgroundAltMediumLowBrush" Color="#FF260847"/>
                     <SolidColorBrush x:Key="AppOperatorPanelBackground"
-                                     Opacity="0.4"
-                                     Color="{ThemeResource SystemAltMediumLowColor}"/>
+                                     Opacity="0.82"
+                                     Color="#FF6D12B8"/>
                     <SolidColorBrush x:Key="AppControlPageTextBaseMediumHighBrush" Color="{StaticResource SystemBaseMediumHighColor}"/>
                     <RevealBackgroundBrush x:Key="AppControlHoverButtonFaceBrush"
                                            FallbackColor="#18FFFFFF"
@@ -65,21 +90,21 @@
                     <RevealBackgroundBrush x:Key="AppControlPressedButtonFaceBrush"
                                            FallbackColor="#30FFFFFF"
                                            Color="#30FFFFFF"/>
-                    <SolidColorBrush x:Key="AppControlTransparentAccentColorBrush" Color="{ThemeResource SystemAccentColor}"/>
+                    <SolidColorBrush x:Key="AppControlTransparentAccentColorBrush" Color="#FF00F5FF"/>
                     <SolidColorBrush x:Key="AppControlPageTextBaseHighColorBrush" Color="{StaticResource SystemBaseHighColor}"/>
                     <SolidColorBrush x:Key="OperatorPanelScrollButtonBackgroundBrush" Color="{ThemeResource OperatorPanelScrollButtonBackgroundColor}"/>
                     <SolidColorBrush x:Key="AppControlHighlightCalcButtonBrush"
-                                     Opacity="0.4"
-                                     Color="{ThemeResource SystemAccentColor}"/>
+                                     Opacity="0.9"
+                                     Color="#FFFF1493"/>
                     <SolidColorBrush x:Key="AppControlHighlightCalcButtonToggledBrush"
-                                     Opacity="0.4"
-                                     Color="{ThemeResource SystemAccentColor}"/>
+                                     Opacity="0.9"
+                                     Color="#FF00F5FF"/>
 
                     <SolidColorBrush x:Key="AppControlHighlightCalcButtonHoverBrush"
-                                     Opacity="0.9"
-                                     Color="{ThemeResource SystemAccentColor}"/>
+                                     Opacity="1"
+                                     Color="#FFFFFF00"/>
 
-                    <SolidColorBrush x:Key="AppControlForegroundAccentBrush" Color="{ThemeResource SystemAccentColor}"/>
+                    <SolidColorBrush x:Key="AppControlForegroundAccentBrush" Color="#FF00F5FF"/>
                     <SolidColorBrush x:Key="AppControlPageTextRedColorBrush" Color="Red"/>
                     <RevealBorderBrush x:Key="AppControlForegroundTransparentRevealBorderBrush"
                                        FallbackColor="Transparent"
@@ -99,7 +124,7 @@
                                   TintColor="{ThemeResource SystemChromeLowColor}"
                                   TintOpacity="0.7"/>
                     <ApplicationTheme x:Key="CalcApplicationTheme">Dark</ApplicationTheme>
-                    <SolidColorBrush x:Key="AppChromeAcrylicOperatorFlyoutBackgroundBrush" Color="#FF2F2F2F"/>
+                    <SolidColorBrush x:Key="AppChromeAcrylicOperatorFlyoutBackgroundBrush" Color="#F03A075C"/>
                     <SolidColorBrush x:Key="AppControlTransparentButtonBackgroundBrush" Color="Transparent"/>
 
                     <SolidColorBrush x:Key="EquationBrush1" Color="#4D92C8"/>
@@ -121,24 +146,24 @@
                     <StaticResource x:Key="CalcButtonTextFillColorHoverBrush" ResourceKey="TextFillColorPrimaryBrush"/>
                     <StaticResource x:Key="CalcButtonTextFillColorPressedBrush" ResourceKey="TextFillColorSecondaryBrush"/>
                     <StaticResource x:Key="CalcButtonTextFillColorDisabledBrush" ResourceKey="TextFillColorDisabledBrush"/>
-                    <Color x:Key="CalcButtonBaseFillColor">#FFFFFF</Color>
+                    <Color x:Key="CalcButtonBaseFillColor">#FFB52BFF</Color>
                     <SolidColorBrush x:Key="CalcButtonFillColorDefaultBrush"
-                                     Opacity="0.125"
+                                     Opacity="0.52"
                                      Color="{StaticResource CalcButtonBaseFillColor}"/>
                     <SolidColorBrush x:Key="CalcButtonFillColorHoverBrush"
-                                     Opacity="0.0852"
+                                     Opacity="0.84"
                                      Color="{StaticResource CalcButtonBaseFillColor}"/>
                     <SolidColorBrush x:Key="CalcButtonFillColorPressedBrush"
-                                     Opacity="0.0359"
+                                     Opacity="0.38"
                                      Color="{StaticResource CalcButtonBaseFillColor}"/>
                     <SolidColorBrush x:Key="CalcButtonFillColorDisabledBrush"
                                      Opacity="0.0359"
                                      Color="{StaticResource CalcButtonBaseFillColor}"/>
                     <SolidColorBrush x:Key="CalcButtonAltFillColorDefaultBrush"
-                                     Opacity="0.0852"
+                                     Opacity="0.68"
                                      Color="{StaticResource CalcButtonBaseFillColor}"/>
                     <SolidColorBrush x:Key="CalcButtonAltFillColorHoverBrush"
-                                     Opacity="0.1256"
+                                     Opacity="0.92"
                                      Color="{StaticResource CalcButtonBaseFillColor}"/>
                     <SolidColorBrush x:Key="CalcButtonAltFillColorPressedBrush"
                                      Opacity="0.0852"
@@ -157,20 +182,37 @@
                     <StaticResource x:Key="AppControlBackgroundSecondaryBrush" ResourceKey="SubtleFillColorSecondaryBrush"/>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Light">
-                    <Thickness x:Key="ControlBorderThemeThickness">0</Thickness>
+                    <Thickness x:Key="ControlBorderThemeThickness">2</Thickness>
+                    <CornerRadius x:Key="ControlCornerRadius">22,8,22,8</CornerRadius>
                     <Thickness x:Key="HighContrastThicknessTop">0,0,0,0</Thickness>
                     <x:Double x:Key="HighContrastStrokeThickness">0</x:Double>
-                    <Color x:Key="AltHighColor">#FFF2F2F2</Color>
-                    <Color x:Key="ChromeMediumLowColor">#FFE0E0E0</Color>
-                    <Color x:Key="OperatorPanelScrollButtonBackgroundColor">#FF858585</Color>
+                    <Color x:Key="AltHighColor">#FFFFE6FF</Color>
+                    <Color x:Key="ChromeMediumLowColor">#FFF2C8FF</Color>
+                    <Color x:Key="OperatorPanelScrollButtonBackgroundColor">#FFFF1493</Color>
                     <SolidColorBrush x:Key="SystemControlBackgroundAltHighBrush" Color="{StaticResource SystemAltHighColor}"/>
                     <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="{StaticResource ChromeMediumLowColor}"/>
                     <SolidColorBrush x:Key="SystemControlBackgroundTransparentBrush" Color="Transparent"/>
                     <SolidColorBrush x:Key="SystemControlHighlightTransparentBrush" Color="Transparent"/>
-                    <SolidColorBrush x:Key="AppBackgroundAltMediumLowBrush" Color="{ThemeResource SystemAltMediumLowColor}"/>
+                    <LinearGradientBrush x:Key="SlopPageBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FFFFE6FF"/>
+                        <GradientStop Offset="0.38" Color="#FFB8F7FF"/>
+                        <GradientStop Offset="0.7" Color="#FFFFB6E8"/>
+                        <GradientStop Offset="1" Color="#FFD8C1FF"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="SlopCardBackgroundBrush" Color="#CFFFFFFF"/>
+                    <SolidColorBrush x:Key="SlopCardBorderBrush" Color="#FFFF1493"/>
+                    <SolidColorBrush x:Key="SlopBadgeBackgroundBrush" Color="#E600F5FF"/>
+                    <SolidColorBrush x:Key="SlopBadgeBorderBrush" Color="#FFA300FF"/>
+                    <SolidColorBrush x:Key="SlopBadgeForegroundBrush" Color="#FF3D005C"/>
+                    <LinearGradientBrush x:Key="SlopResultBrush" StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FF5D00FF"/>
+                        <GradientStop Offset="0.5" Color="#FFFF008F"/>
+                        <GradientStop Offset="1" Color="#FF007B8A"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="AppBackgroundAltMediumLowBrush" Color="#FFFFD6F7"/>
                     <SolidColorBrush x:Key="AppOperatorPanelBackground"
-                                     Opacity="0.4"
-                                     Color="{ThemeResource SystemAltMediumLowColor}"/>
+                                     Opacity="0.7"
+                                     Color="#FF00E5FF"/>
                     <SolidColorBrush x:Key="AppControlPageTextBaseMediumHighBrush" Color="{StaticResource SystemBaseMediumHighColor}"/>
                     <RevealBackgroundBrush x:Key="AppControlHoverButtonFaceBrush"
                                            FallbackColor="#17000000"
@@ -178,21 +220,21 @@
                     <RevealBackgroundBrush x:Key="AppControlPressedButtonFaceBrush"
                                            FallbackColor="#30000000"
                                            Color="#30000000"/>
-                    <SolidColorBrush x:Key="AppControlTransparentAccentColorBrush" Color="{ThemeResource SystemAccentColor}"/>
+                    <SolidColorBrush x:Key="AppControlTransparentAccentColorBrush" Color="#FFA300FF"/>
                     <SolidColorBrush x:Key="AppControlPageTextBaseHighColorBrush" Color="{StaticResource SystemBaseHighColor}"/>
                     <SolidColorBrush x:Key="OperatorPanelScrollButtonBackgroundBrush" Color="{ThemeResource OperatorPanelScrollButtonBackgroundColor}"/>
-                    <SolidColorBrush x:Key="AppControlForegroundAccentBrush" Color="{ThemeResource SystemAccentColor}"/>
+                    <SolidColorBrush x:Key="AppControlForegroundAccentBrush" Color="#FFA300FF"/>
                     <SolidColorBrush x:Key="AppControlPageTextRedColorBrush" Color="Red"/>
                     <SolidColorBrush x:Key="AppControlHighlightCalcButtonBrush"
-                                     Opacity="0.4"
-                                     Color="{ThemeResource SystemAccentColor}"/>
+                                     Opacity="0.84"
+                                     Color="#FFFF1493"/>
                     <SolidColorBrush x:Key="AppControlHighlightCalcButtonToggledBrush"
-                                     Opacity="0.4"
-                                     Color="{ThemeResource SystemAccentColor}"/>
+                                     Opacity="0.88"
+                                     Color="#FF00E5FF"/>
 
                     <SolidColorBrush x:Key="AppControlHighlightCalcButtonHoverBrush"
-                                     Opacity="0.7"
-                                     Color="{ThemeResource SystemAccentColor}"/>
+                                     Opacity="1"
+                                     Color="#FFFFFF00"/>
 
                     <RevealBorderBrush x:Key="AppControlForegroundTransparentRevealBorderBrush"
                                        FallbackColor="Transparent"
@@ -238,12 +280,12 @@
                     <StaticResource x:Key="CalcButtonTextFillColorHoverBrush" ResourceKey="TextFillColorPrimaryBrush"/>
                     <StaticResource x:Key="CalcButtonTextFillColorPressedBrush" ResourceKey="TextFillColorSecondaryBrush"/>
                     <StaticResource x:Key="CalcButtonTextFillColorDisabledBrush" ResourceKey="TextFillColorDisabledBrush"/>
-                    <Color x:Key="CalcButtonBaseFillColor">#FFFFFF</Color>
+                    <Color x:Key="CalcButtonBaseFillColor">#FFFF8FEC</Color>
                     <SolidColorBrush x:Key="CalcButtonFillColorDefaultBrush"
-                                     Opacity="1"
+                                     Opacity="0.68"
                                      Color="{StaticResource CalcButtonBaseFillColor}"/>
                     <SolidColorBrush x:Key="CalcButtonFillColorHoverBrush"
-                                     Opacity="0.75"
+                                     Opacity="0.94"
                                      Color="{StaticResource CalcButtonBaseFillColor}"/>
                     <SolidColorBrush x:Key="CalcButtonFillColorPressedBrush"
                                      Opacity="0.5"
@@ -277,6 +319,14 @@
                     <Thickness x:Key="ControlBorderThemeThickness">1</Thickness>
                     <Thickness x:Key="HighContrastThicknessTop">0,1,0,0</Thickness>
                     <x:Double x:Key="HighContrastStrokeThickness">2</x:Double>
+                    <CornerRadius x:Key="ControlCornerRadius">2</CornerRadius>
+                    <SolidColorBrush x:Key="SlopPageBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="SlopCardBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}"/>
+                    <SolidColorBrush x:Key="SlopCardBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}"/>
+                    <SolidColorBrush x:Key="SlopBadgeBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}"/>
+                    <SolidColorBrush x:Key="SlopBadgeBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}"/>
+                    <SolidColorBrush x:Key="SlopBadgeForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}"/>
+                    <SolidColorBrush x:Key="SlopResultBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
                     <SolidColorBrush x:Key="SystemControlBackgroundAltHighBrush" Color="{ThemeResource SystemColorButtonFaceColor}"/>
                     <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="{ThemeResource SystemColorButtonFaceColor}"/>
                     <SolidColorBrush x:Key="SystemControlBackgroundTransparentBrush" Color="{ThemeResource SystemColorButtonFaceColor}"/>
@@ -393,9 +443,11 @@
                 <Setter Property="MinWidth" Value="24"/>
                 <Setter Property="Padding" Value="0"/>
                 <Setter Property="MinHeight" Value="12"/>
-                <Setter Property="Margin" Value="1"/>
+                <Setter Property="Margin" Value="2,1,3,2"/>
                 <Setter Property="Background" Value="{ThemeResource CalcButtonFillColorDefaultBrush}"/>
                 <Setter Property="Foreground" Value="{ThemeResource CalcButtonTextFillColorDefaultBrush}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource SlopCardBorderBrush}"/>
+                <Setter Property="BorderThickness" Value="{ThemeResource ControlBorderThemeThickness}"/>
                 <Setter Property="HoverBackground" Value="{ThemeResource CalcButtonFillColorHoverBrush}"/>
                 <Setter Property="HoverForeground" Value="{ThemeResource CalcButtonTextFillColorHoverBrush}"/>
                 <Setter Property="PressBackground" Value="{ThemeResource CalcButtonFillColorPressedBrush}"/>
@@ -497,7 +549,8 @@
             <Style x:Key="NumericButtonStyle"
                    BasedOn="{StaticResource CalcButtonStyle}"
                    TargetType="Controls:CalculatorButton">
-                <Setter Property="FontWeight" Value="Normal"/>
+                <Setter Property="FontFamily" Value="Comic Sans MS"/>
+                <Setter Property="FontWeight" Value="Bold"/>
             </Style>
             <Style x:Key="NumericButtonStyle10"
                    BasedOn="{StaticResource NumericButtonStyle}"
@@ -569,6 +622,7 @@
                 <Setter Property="HoverBackground" Value="{ThemeResource CalcButtonAltFillColorHoverBrush}"/>
                 <Setter Property="PressBackground" Value="{ThemeResource CalcButtonAltFillColorPressedBrush}"/>
                 <Setter Property="DisabledBackground" Value="{ThemeResource CalcButtonAltFillColorDisabledBrush}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource SlopBadgeBorderBrush}"/>
                 <Setter Property="FontSize" Value="{StaticResource CalcOperatorCaptionSize}"/>
             </Style>
 
@@ -692,7 +746,7 @@
                 <Setter Property="MinWidth" Value="24"/>
                 <Setter Property="MinHeight" Value="12"/>
                 <Setter Property="Padding" Value="0"/>
-                <Setter Property="Margin" Value="1"/>
+                <Setter Property="Margin" Value="3,1,1,3"/>
                 <Setter Property="HorizontalAlignment" Value="Stretch"/>
                 <Setter Property="VerticalAlignment" Value="Stretch"/>
                 <Setter Property="HorizontalContentAlignment" Value="Center"/>
@@ -700,7 +754,7 @@
                 <Setter Property="FontWeight" Value="Normal"/>
                 <Setter Property="FontFamily" Value="{StaticResource CalculatorFontFamily}"/>
                 <Setter Property="FontSize" Value="{StaticResource CalcOperatorCaptionSize}"/>
-                <Setter Property="BorderBrush" Value="{ThemeResource SystemControlForegroundTransparentBrush}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource SlopBadgeBorderBrush}"/>
                 <Setter Property="BorderThickness" Value="{ThemeResource ControlBorderThemeThickness}"/>
             </Style>
 
@@ -744,7 +798,7 @@
 
             <Style x:Key="CalculationResultStyle" TargetType="Controls:CalculationResult">
                 <Setter Property="Background" Value="Transparent"/>
-                <Setter Property="Foreground" Value="{ThemeResource SystemControlPageTextBaseHighBrush}"/>
+                <Setter Property="Foreground" Value="{ThemeResource SlopResultBrush}"/>
                 <Setter Property="HorizontalAlignment" Value="Stretch"/>
                 <Setter Property="VerticalAlignment" Value="Stretch"/>
                 <Setter Property="HorizontalContentAlignment" Value="Right"/>
@@ -783,6 +837,7 @@
                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                                Foreground="{TemplateBinding Foreground}"
+                                               FontFamily="Consolas"
                                                FontSize="{TemplateBinding FontSize}"
                                                FontWeight="Light"
                                                AutomationProperties.AccessibilityView="Raw"
@@ -1093,8 +1148,9 @@
                    BasedOn="{StaticResource DefaultButtonStyle}"
                    TargetType="Button">
                 <Setter Property="Background" Value="{ThemeResource SubtleFillColorTransparentBrush}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource SlopCardBorderBrush}"/>
                 <Setter Property="BorderThickness" Value="{ThemeResource ControlBorderThemeThickness}"/>
-                <Setter Property="Margin" Value="1"/>
+                <Setter Property="Margin" Value="1,2,3,1"/>
                 <Setter Property="Padding" Value="0"/>
                 <Setter Property="HorizontalAlignment" Value="Stretch"/>
                 <Setter Property="VerticalAlignment" Value="Stretch"/>
@@ -2418,7 +2474,8 @@
             <Style x:Key="CategoryNameTextBlockStyle"
                    BasedOn="{StaticResource SubtitleTextBlockStyle}"
                    TargetType="TextBlock">
-                <Setter Property="Margin" Value="0,-3,0,0"/>
+                <Setter Property="Margin" Value="3,-5,0,2"/>
+                <Setter Property="FontFamily" Value="Comic Sans MS"/>
                 <Setter Property="HorizontalAlignment" Value="Left"/>
                 <Setter Property="VerticalAlignment" Value="Center"/>
             </Style>
@@ -2426,18 +2483,19 @@
             <Style x:Key="BodyStrongTextBlockStyle"
                    BasedOn="{StaticResource BodyTextBlockStyle}"
                    TargetType="TextBlock">
-                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="FontFamily" Value="Consolas"/>
+                <Setter Property="FontWeight" Value="Bold"/>
             </Style>
 
             <Style TargetType="local:TitleBar">
-                <Setter Property="ButtonBackground" Value="Transparent"/>
-                <Setter Property="ButtonForeground" Value="{ThemeResource SystemControlPageTextBaseHighBrush}"/>
+                <Setter Property="ButtonBackground" Value="{ThemeResource SlopBadgeBackgroundBrush}"/>
+                <Setter Property="ButtonForeground" Value="{ThemeResource SlopBadgeForegroundBrush}"/>
                 <Setter Property="ButtonInactiveBackground" Value="Transparent"/>
                 <Setter Property="ButtonInactiveForeground" Value="{ThemeResource SystemControlForegroundChromeDisabledLowBrush}"/>
-                <Setter Property="ButtonHoverBackground" Value="{ThemeResource SystemControlBackgroundListLowBrush}"/>
-                <Setter Property="ButtonHoverForeground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}"/>
-                <Setter Property="ButtonPressedBackground" Value="{ThemeResource SystemControlBackgroundListMediumBrush}"/>
-                <Setter Property="ButtonPressedForeground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}"/>
+                <Setter Property="ButtonHoverBackground" Value="{ThemeResource SlopBadgeBorderBrush}"/>
+                <Setter Property="ButtonHoverForeground" Value="{ThemeResource SlopBadgeForegroundBrush}"/>
+                <Setter Property="ButtonPressedBackground" Value="{ThemeResource SlopCardBackgroundBrush}"/>
+                <Setter Property="ButtonPressedForeground" Value="{ThemeResource SlopBadgeForegroundBrush}"/>
             </Style>
         </ResourceDictionary>
     </Application.Resources>
